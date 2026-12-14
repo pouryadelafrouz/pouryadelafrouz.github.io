@@ -11,14 +11,12 @@ nav_order: 6
 
 ## GitHub users
 
-
 <div class="repositories d-flex flex-wrap flex-md-row flex-column justify-content-between align-items-center">
   {% for user in site.data.repositories.github_users %}
     <img class="only-light" src="https://github-readme-stats.vercel.app/api?username={{ user }}&hide_rank=true&show_icons=true&theme=default" alt="GitHub Stats">
     <img class="only-dark" src="https://github-readme-stats.vercel.app/api?username={{ user }}&hide_rank=true&show_icons=true&theme=dark" alt="GitHub Stats">
   {% endfor %}
 </div>
-
 
 ---
 

@@ -7,125 +7,125 @@ cv:
     modeling.
   sections:
     Education:
-    - institution: University of Illinois Chicago
-      area: Bioinformatics
-      degree: PhD
-      start_date: '2018'
-      end_date: '2025'
-      location: Chicago, IL
-      highlights:
-      - 'GPA: 3.96/4.0'
-      - 'Thesis: Modeling Genome Organization in Eukaryotic and Prokaryotic Cells Using Specific Fold Interactions'
-      - Defended September 30, 2025
-    - institution: Sharif University of Technology
-      area: Mechanical Engineering
-      degree: MSc
-      start_date: '2013'
-      end_date: '2016'
-      location: Tehran, Iran
-      highlights:
-      - 'GPA: 18.40/20'
-    - institution: Shiraz University
-      area: Mechanical Engineering
-      degree: BSc
-      start_date: '2009'
-      end_date: '2013'
-      location: Shiraz, Iran
-      highlights:
-      - 'GPA: 18.08/20'
-      - Ranked second among more than 100 BSc students
-    - institution: National Organization for Development of Exceptional Talents
-      area: High School Diploma
-      start_date: '2005'
-      end_date: '2008'
-      location: Shiraz, Iran
-      highlights:
-      - 'GPA: 18.76/20'
+      - institution: University of Illinois Chicago
+        area: Bioinformatics
+        degree: PhD
+        start_date: "2018"
+        end_date: "2025"
+        location: Chicago, IL
+        highlights:
+          - "GPA: 3.96/4.0"
+          - "Thesis: Modeling Genome Organization in Eukaryotic and Prokaryotic Cells Using Specific Fold Interactions"
+          - Defended September 30, 2025
+      - institution: Sharif University of Technology
+        area: Mechanical Engineering
+        degree: MSc
+        start_date: "2013"
+        end_date: "2016"
+        location: Tehran, Iran
+        highlights:
+          - "GPA: 18.40/20"
+      - institution: Shiraz University
+        area: Mechanical Engineering
+        degree: BSc
+        start_date: "2009"
+        end_date: "2013"
+        location: Shiraz, Iran
+        highlights:
+          - "GPA: 18.08/20"
+          - Ranked second among more than 100 BSc students
+      - institution: National Organization for Development of Exceptional Talents
+        area: High School Diploma
+        start_date: "2005"
+        end_date: "2008"
+        location: Shiraz, Iran
+        highlights:
+          - "GPA: 18.76/20"
     Experience:
-    - company: Fox Chase Cancer Center
-      position: Postdoctoral Associate
-      start_date: '2025'
-      end_date: present
-      location: Philadelphia, PA
-      highlights:
-      - Developed computational models of 3D genome organization using polymer simulations and Bayesian inference.
-      - Implemented high-performance simulation and analysis pipelines in C++ and Python with GPU acceleration.
-    - company: CCC Intelligent Solutions
-      position: AI Enablement Intern
-      start_date: 2022-06
-      end_date: 2022-08
-      location: Chicago, IL
-      highlights:
-      - Designed interactive tools for reporting resource usage.
-      - Collected data from Kubernetes clusters, cloud billing, and GPU allocation/utilization to optimize resource
-        management.
-    - company: University of Illinois Chicago
-      position: Teaching Assistant — Topological Data Analysis and Advanced Geometry
-      start_date: '2020'
-      end_date: '2023'
-      location: Chicago, IL
-      highlights:
-      - Designed assignments and computational problems using CGAL and GUDHI.
-      - Served as a teaching assistant in Fall 2020, 2021, 2022, and 2023
-    - company: Sharif University of Technology
-      position: Teaching Assistant — Numerical Analysis
-      start_date: '2015'
-      end_date: '2015'
-      location: Tehran, Iran
-    - company: Shiraz University
-      position: Teaching Assistant — Automatic Control
-      start_date: '2013'
-      end_date: '2013'
-      location: Shiraz, Iran
-    - company: Shiraz University
-      position: Teaching Assistant — Thermodynamics
-      start_date: '2012'
-      end_date: '2013'
-      location: Shiraz, Iran
-      highlights:
-      - Fall 2012 and Spring 2013.
-    - company: Shiraz University
-      position: Teaching Assistant — Statics
-      start_date: '2013'
-      end_date: '2013'
-      location: Shiraz, Iran
-    - company: Private Instruction
-      position: Physics Olympiad Instructor
-      start_date: '2009'
-      end_date: '2012'
-      location: Shiraz, Iran
+      - company: Fox Chase Cancer Center
+        position: Postdoctoral Associate
+        start_date: "2025"
+        end_date: present
+        location: Philadelphia, PA
+        highlights:
+          - Developed computational models of 3D genome organization using polymer simulations and Bayesian inference.
+          - Implemented high-performance simulation and analysis pipelines in C++ and Python with GPU acceleration.
+      - company: CCC Intelligent Solutions
+        position: AI Enablement Intern
+        start_date: 2022-06
+        end_date: 2022-08
+        location: Chicago, IL
+        highlights:
+          - Designed interactive tools for reporting resource usage.
+          - Collected data from Kubernetes clusters, cloud billing, and GPU allocation/utilization to optimize resource
+            management.
+      - company: University of Illinois Chicago
+        position: Teaching Assistant — Topological Data Analysis and Advanced Geometry
+        start_date: "2020"
+        end_date: "2023"
+        location: Chicago, IL
+        highlights:
+          - Designed assignments and computational problems using CGAL and GUDHI.
+          - Served as a teaching assistant in Fall 2020, 2021, 2022, and 2023
+      - company: Sharif University of Technology
+        position: Teaching Assistant — Numerical Analysis
+        start_date: "2015"
+        end_date: "2015"
+        location: Tehran, Iran
+      - company: Shiraz University
+        position: Teaching Assistant — Automatic Control
+        start_date: "2013"
+        end_date: "2013"
+        location: Shiraz, Iran
+      - company: Shiraz University
+        position: Teaching Assistant — Thermodynamics
+        start_date: "2012"
+        end_date: "2013"
+        location: Shiraz, Iran
+        highlights:
+          - Fall 2012 and Spring 2013.
+      - company: Shiraz University
+        position: Teaching Assistant — Statics
+        start_date: "2013"
+        end_date: "2013"
+        location: Shiraz, Iran
+      - company: Private Instruction
+        position: Physics Olympiad Instructor
+        start_date: "2009"
+        end_date: "2012"
+        location: Shiraz, Iran
     Technical Skills:
-    - label: Programming
-      details: C++ (CPU/GPU HPC), Python, R
-    - label: DevOps
-      details: Docker, Kubernetes, Minikube, Flask, Skaffold
-    - label: Mathematical Software
-      details: MATLAB, Mathematica, Maple
-    - label: Visualization
-      details: VMD, PyMOL, Plotly, MATLAB, Simulink
-    - label: Molecular Dynamics
-      details: LAMMPS, NAMD
-    - label: Engineering
-      details: Inventor, ANSYS
-    - label: Operating Systems
-      details: Ubuntu, macOS, Windows
-    - label: Documentation
-      details: LaTeX, Microsoft Office
+      - label: Programming
+        details: C++ (CPU/GPU HPC), Python, R
+      - label: DevOps
+        details: Docker, Kubernetes, Minikube, Flask, Skaffold
+      - label: Mathematical Software
+        details: MATLAB, Mathematica, Maple
+      - label: Visualization
+        details: VMD, PyMOL, Plotly, MATLAB, Simulink
+      - label: Molecular Dynamics
+        details: LAMMPS, NAMD
+      - label: Engineering
+        details: Inventor, ANSYS
+      - label: Operating Systems
+        details: Ubuntu, macOS, Windows
+      - label: Documentation
+        details: LaTeX, Microsoft Office
     Research Interests:
-    - bullet: 3D genome modeling and chromatin organization
-    - bullet: Computational biology and bioinformatics
-    - bullet: Statistical modeling and topological data analysis
-    - bullet: High-performance computing and GPU acceleration
-    - bullet: Machine learning for genomic data
-    - bullet: Molecular dynamics and finite element modeling
+      - bullet: 3D genome modeling and chromatin organization
+      - bullet: Computational biology and bioinformatics
+      - bullet: Statistical modeling and topological data analysis
+      - bullet: High-performance computing and GPU acceleration
+      - bullet: Machine learning for genomic data
+      - bullet: Molecular dynamics and finite element modeling
     Honors and Awards:
-    - summary: Accepted Talks, UIC Bioinformatics Research Day
-      date: 2021, 2022, 2023
-    - summary: Merit-Based Admission to MSc Programs at Sharif University of Technology, Shiraz University, and Tehran Polytechnic
-      date: 2013
-    - summary: Second Highest GPA Among More Than 100 BSc Students, Shiraz University
-      date: 2009–2013
-    - summary: Fellowship for Gifted Students, Shiraz University
-      date: 2009–2013
-    - summary: Qualified for First National Stage of Physics Olympiad
-      date: 2005–2007
+      - summary: Accepted Talks, UIC Bioinformatics Research Day
+        date: 2021, 2022, 2023
+      - summary: Merit-Based Admission to MSc Programs at Sharif University of Technology, Shiraz University, and Tehran Polytechnic
+        date: 2013
+      - summary: Second Highest GPA Among More Than 100 BSc Students, Shiraz University
+        date: 2009–2013
+      - summary: Fellowship for Gifted Students, Shiraz University
+        date: 2009–2013
+      - summary: Qualified for First National Stage of Physics Olympiad
+        date: 2005–2007
