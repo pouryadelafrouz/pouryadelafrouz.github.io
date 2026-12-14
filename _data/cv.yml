@@ -3,7 +3,7 @@ cv:
   headline: Postdoctoral Researcher
   location: Philadelphia, PA
   sections:
-    summary:
+    Summary:
       - Postdoctoral researcher with a PhD in Bioinformatics and expertise in chromatin folding simulations, statistical analysis of biological experiments, topological data analysis, and high-performance computational modeling.
     Education:
       - institution: University of Illinois Chicago
