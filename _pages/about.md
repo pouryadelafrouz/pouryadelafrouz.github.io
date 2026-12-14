@@ -1,6 +1,6 @@
 ---
 layout: about
-title: about
+title: About
 permalink: /
 subtitle: "Postdoctoral Researcher | <a href='https://www.foxchase.org/'>Fox Chase Cancer Center</a>"
 
