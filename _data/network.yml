@@ -4,6 +4,11 @@ nodes:
     name: E. coli Genome Organization
     url: /projects/
 
+  - id: project2
+    type: Project
+    name: LAD
+    url: /projects/
+
   - id: paper1
     type: Publication
     name: Decoding E. coli genome organization
@@ -12,6 +17,10 @@ nodes:
   - id: author1
     type: Co-author
     name: Jie Liang
+
+  - id: author2
+    type: Co-author
+    name: Jie Xiao
 
 edges:
   - source: project1
@@ -22,3 +31,12 @@ edges:
 
   - source: author1
     target: project1
+
+  - source: author2
+    target: project1
+
+  - source: author2
+    target: paper1
+
+  - source: author1
+    target: project2
