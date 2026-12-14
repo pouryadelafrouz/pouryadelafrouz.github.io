@@ -2,24 +2,23 @@ const nodes = networkData.nodes;
 const edges = networkData.edges;
 
 const colors = {
-  Project: "#0072B2",
-  Publication: "#E69F00",
-  "Co-author": "#009E73",
+  "Project": "#0072B2",
+  "Publication": "#E69F00",
+  "Co-author": "#009E73"
 };
 
 const types = Object.keys(colors);
 const active = new Set(types);
+const graph = document.getElementById("research-network");
+
+// Transparency of unrelated nodes and edges
+const fadedOpacity = 0.08;
 
 // Calculate network layout
-const simulation = d3
-  .forceSimulation(nodes)
-  .force(
-    "link",
-    d3
-      .forceLink(edges)
-      .id((d) => d.id)
-      .distance(100)
-  )
+const simulation = d3.forceSimulation(nodes)
+  .force("link", d3.forceLink(edges)
+    .id(d => d.id)
+    .distance(100))
   .force("charge", d3.forceManyBody().strength(-250))
   .force("center", d3.forceCenter(0, 0))
   .force("collision", d3.forceCollide(25))
@@ -27,83 +26,124 @@ const simulation = d3
 
 simulation.tick(300);
 
-// Draw network
-function drawNetwork() {
-  const visibleNodes = nodes.filter((n) => active.has(n.type));
-
-  const visibleEdges = edges.filter((e) => active.has(e.source.type) && active.has(e.target.type));
-
-  const edgeTrace = {
-    x: visibleEdges.flatMap((e) => [e.source.x, e.target.x, null]),
-    y: visibleEdges.flatMap((e) => [e.source.y, e.target.y, null]),
+// Create edge trace
+function createEdgeTrace(group, opacity) {
+  return {
+    x: group.flatMap(e => [
+      e.source.x, e.target.x, null
+    ]),
+    y: group.flatMap(e => [
+      e.source.y, e.target.y, null
+    ]),
     type: "scatter",
     mode: "lines",
-    line: { color: "#999999", width: 1 },
+    line: {
+      color: "#999999",
+      width: 1.5
+    },
+    opacity: opacity,
     hoverinfo: "skip",
-    showlegend: false,
+    showlegend: false
   };
+}
+
+// Draw network
+function drawNetwork() {
+  const visibleEdges = edges.filter(e =>
+    active.has(e.source.type) &&
+    active.has(e.target.type)
+  );
+
+  const edgeTraces = [
+    createEdgeTrace(visibleEdges, 0.6),
+    createEdgeTrace([], fadedOpacity)
+  ];
 
   const nodeTraces = types
-    .filter((type) => active.has(type))
-    .map((type) => {
-      const group = visibleNodes.filter((n) => n.type === type);
+    .filter(type => active.has(type))
+    .map(type => {
+      const group = nodes.filter(n => n.type === type);
 
       return {
-        x: group.map((n) => n.x),
-        y: group.map((n) => n.y),
-        text: group.map((n) => n.name),
-        customdata: group.map((n) => n.url || ""),
+        x: group.map(n => n.x),
+        y: group.map(n => n.y),
+        text: group.map(n => n.name),
+        customdata: group.map(n => [
+          n.id,
+          n.url || "",
+          n.description || ""
+        ]),
         type: "scatter",
         mode: "markers",
         name: type,
-        hovertemplate: group.map((n) => (n.url ? "%{text}<br><i>Double-click to open link</i><extra></extra>" : "%{text}<extra></extra>")),
+        hovertemplate: group.map(n =>
+          "<b>%{text}</b><br>" +
+          type +
+          (n.description ? "<br>%{customdata[2]}" : "") +
+          (n.url ? "<br><i>Click to open link</i>" : "") +
+          "<extra></extra>"
+        ),
         marker: {
           size: type === "Project" ? 22 : 14,
           color: colors[type],
-        },
+          opacity: group.map(() => 1)
+        }
       };
     });
 
   return Plotly.react(
-    "research-network",
-    [edgeTrace, ...nodeTraces],
+    graph,
+    [...edgeTraces, ...nodeTraces],
     {
       paper_bgcolor: "rgba(0,0,0,0)",
       plot_bgcolor: "rgba(0,0,0,0)",
-      xaxis: { visible: false },
+      xaxis: {
+        visible: false
+      },
       yaxis: {
         visible: false,
-        scaleanchor: "x",
+        scaleanchor: "x"
       },
       hovermode: "closest",
       dragmode: "pan",
       showlegend: false,
       uirevision: "network",
-      margin: { l: 10, r: 10, t: 10, b: 10 },
+      margin: {
+        l: 10,
+        r: 10,
+        t: 10,
+        b: 10
+      }
     },
     {
       responsive: true,
       scrollZoom: true,
-      displaylogo: false,
+      displaylogo: false
     }
   );
 }
 
-// Create interactive filters
+// Create category filters
 const filters = document.getElementById("network-filters");
 
-types.forEach((type) => {
+types.forEach(type => {
   const label = document.createElement("label");
+
   label.style.marginRight = "20px";
   label.style.color = colors[type];
+  label.style.cursor = "pointer";
 
   const checkbox = document.createElement("input");
+
   checkbox.type = "checkbox";
   checkbox.checked = true;
 
   checkbox.addEventListener("change", () => {
-    if (checkbox.checked) active.add(type);
-    else active.delete(type);
+    if (checkbox.checked) {
+      active.add(type);
+    } else {
+      active.delete(type);
+    }
 
     drawNetwork();
   });
@@ -112,56 +152,87 @@ types.forEach((type) => {
   filters.appendChild(label);
 });
 
+// Initialize network and interactions
 drawNetwork().then(() => {
-  const graph = document.getElementById("research-network");
 
-  graph.on("plotly_hover", (event) => {
+  // Highlight hovered node and its connections
+  graph.on("plotly_hover", event => {
     const point = event.points[0];
-    const selected = nodes.find((n) => n.name === point.text);
+    const selectedId = point.customdata?.[0];
 
-    if (!selected) return;
+    if (!selectedId) return;
 
-    const connected = new Set([selected.id]);
+    const connected = new Set([selectedId]);
 
-    const selectedEdges = edges.filter(
-      (e) => active.has(e.source.type) && active.has(e.target.type) && (e.source.id === selected.id || e.target.id === selected.id)
+    const visibleEdges = edges.filter(e =>
+      active.has(e.source.type) &&
+      active.has(e.target.type)
     );
 
-    selectedEdges.forEach((e) => {
+    const selectedEdges = visibleEdges.filter(e =>
+      e.source.id === selectedId ||
+      e.target.id === selectedId
+    );
+
+    const unrelatedEdges = visibleEdges.filter(e =>
+      e.source.id !== selectedId &&
+      e.target.id !== selectedId
+    );
+
+    selectedEdges.forEach(e => {
       connected.add(e.source.id);
       connected.add(e.target.id);
     });
 
-    Plotly.restyle(
-      graph,
-      {
-        x: [selectedEdges.flatMap((e) => [e.source.x, e.target.x, null])],
-        y: [selectedEdges.flatMap((e) => [e.source.y, e.target.y, null])],
-      },
-      [0]
-    );
+    // Highlight connected edges
+    Plotly.restyle(graph, {
+      x: [selectedEdges.flatMap(e => [
+        e.source.x, e.target.x, null
+      ])],
+      y: [selectedEdges.flatMap(e => [
+        e.source.y, e.target.y, null
+      ])],
+      opacity: 1
+    }, [0]);
 
+    // Fade unrelated edges
+    Plotly.restyle(graph, {
+      x: [unrelatedEdges.flatMap(e => [
+        e.source.x, e.target.x, null
+      ])],
+      y: [unrelatedEdges.flatMap(e => [
+        e.source.y, e.target.y, null
+      ])],
+      opacity: fadedOpacity
+    }, [1]);
+
+    // Fade unrelated nodes
     graph.data.forEach((trace, i) => {
-      if (i === 0) return;
+      if (i < 2) return;
 
-      const group = nodes.filter((n) => n.type === trace.name);
-
-      Plotly.restyle(
-        graph,
-        {
-          "marker.opacity": [group.map((n) => (connected.has(n.id) ? 1 : 0.08))],
-        },
-        [i]
-      );
+      Plotly.restyle(graph, {
+        "marker.opacity": [
+          trace.customdata.map(d =>
+            connected.has(d[0]) ? 1 : fadedOpacity
+          )
+        ]
+      }, [i]);
     });
+
+    graph.style.cursor = point.customdata[1]
+      ? "pointer"
+      : "default";
   });
 
+  // Restore network when cursor leaves node
   graph.on("plotly_unhover", () => {
+    graph.style.cursor = "default";
     drawNetwork();
   });
 
-  graph.on("plotly_click", (event) => {
-    const url = event.points[0]?.customdata;
+  // Open link with a single click
+  graph.on("plotly_click", event => {
+    const url = event.points[0]?.customdata?.[1];
 
     if (url) {
       window.open(url, "_blank", "noopener,noreferrer");
