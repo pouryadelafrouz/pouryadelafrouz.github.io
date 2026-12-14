@@ -46,7 +46,7 @@ jobs:
             exit 1
           fi
           pip show rendercv
-          python -c "import rendercv; import pkgutil; print([m.name for m in pkgutil.iter_modules(rendercv.__path__)])"
+          python -c "import rendercv.schema as s; print(dir(s))"
           rendercv render $cv_file --settings $settings
           rm assets/rendercv/rendercv_output/*.typ
       - name: Upload rendercv_output as an artifact
