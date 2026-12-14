@@ -3,8 +3,8 @@ layout: page
 title: projects
 permalink: /projects/
 description: A growing collection of your cool projects.
-nav: false
-published: True
+nav: true
+published: true
 nav_order: 2
 display_categories: [work, fun]
 horizontal: false
@@ -16,6 +16,8 @@ A major focus of my research is three-dimensional (3D) genome organization. I de
 More recently, my research has expanded toward mitochondrial genomics and epigenetics, investigating mitochondrial DNA (mtDNA) organization, genomic instability, and epigenetic modifications. By combining computational modeling with Oxford Nanopore sequencing, I study mitochondrial DNA methylation patterns and their potential associations with aging and cancer.
 
 I also investigate telomere biology, using long-read sequencing and computational approaches to characterize telomere length, chromosome-arm-specific variation, and associated epigenetic features.
+
+{% comment %}
 
 
 <!-- pages/projects.md -->
@@ -72,3 +74,5 @@ I also investigate telomere biology, using long-read sequencing and computationa
   {% endif %}
 {% endif %}
 </div>
+
+{% endcomment %}
