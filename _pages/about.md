@@ -35,3 +35,9 @@ I am a Postdoctoral Researcher at <a href="https://www.foxchase.org/">Fox Chase 
 My research lies at the intersection of computational genomics, biophysics, and epigenomics, focusing on how genome organization and epigenetic regulation influence cellular function, aging, and cancer. I integrate computational modeling, polymer physics, high-throughput sequencing, and statistical analysis to investigate genome architecture across bacterial, nuclear, and mitochondrial systems.
 
 My overarching goal is to develop integrative computational approaches that connect genome structure, epigenetic modifications, and genomic variation, advancing our understanding of genome regulation in health, aging, and disease.
+
+<style>
+h2 a[href$="/publications/"] {
+  text-transform: capitalize;
+}
+</style>
