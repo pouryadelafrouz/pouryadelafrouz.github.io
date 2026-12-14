@@ -2,10 +2,9 @@ cv:
   name: Pourya Delafrouz
   label: Postdoctoral Researcher
   location: Philadelphia, PA
-  summary: Postdoctoral researcher with a PhD in Bioinformatics and expertise in chromatin folding simulations,
-    statistical analysis of biological experiments, topological data analysis, and high-performance computational
-    modeling.
   sections:
+    summary:
+      - Postdoctoral researcher with a PhD in Bioinformatics and expertise in chromatin folding simulations, statistical analysis of biological experiments, topological data analysis, and high-performance computational modeling.
     Education:
       - institution: University of Illinois Chicago
         area: Bioinformatics
@@ -120,13 +119,17 @@ cv:
       - bullet: Machine learning for genomic data
       - bullet: Molecular dynamics and finite element modeling
     Honors and Awards:
-      - summary: Accepted Talks, UIC Bioinformatics Research Day
-        date: 2021, 2022, 2023
-      - summary: Merit-Based Admission to MSc Programs at Sharif University of Technology, Shiraz University, and Tehran Polytechnic
-        date: 2013
-      - summary: Second Highest GPA Among More Than 100 BSc Students, Shiraz University
-        date: 2009–2013
-      - summary: Fellowship for Gifted Students, Shiraz University
-        date: 2009–2013
-      - summary: Qualified for First National Stage of Physics Olympiad
-        date: 2005–2007
+      - name: Accepted Talks, UIC Bioinformatics Research Day
+        date: "2021, 2022, 2023"
+    
+      - name: Merit-Based Admission to MSc Programs
+        date: "2013"
+    
+      - name: Second Highest GPA Among More Than 100 BSc Students, Shiraz University
+        date: "2009–2013"
+    
+      - name: Fellowship for Gifted Students, Shiraz University
+        date: "2009–2013"
+    
+      - name: Qualified for First National Stage of Physics Olympiad
+        date: "2005–2007"
