@@ -88,4 +88,26 @@ nav: false
   .select2-search__field::placeholder {
     color: var(--global-text-color);
   }
+
+  .select2-container--default .select2-selection--multiple .select2-selection__choice {
+    background-color: var(--global-theme-color);
+    color: var(--global-bg-color);
+    border: none;
+    font-weight: 500;
+  }
+  
+  .select2-container--default .select2-selection__choice__display {
+    color: var(--global-bg-color);
+  }
+  
+  .select2-container--default .select2-selection__choice__remove {
+    color: var(--global-bg-color);
+    border-right: 1px solid var(--global-bg-color);
+  }
+  
+  .select2-container--default .select2-selection__choice__remove:hover {
+    background-color: transparent;
+    color: var(--global-bg-color);
+    opacity: 0.7;
+  }
 </style>
