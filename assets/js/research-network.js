@@ -115,45 +115,44 @@ types.forEach((type) => {
 drawNetwork().then(() => {
   const graph = document.getElementById("research-network");
 
-  graph.on("plotly_hover", event => {
+  graph.on("plotly_hover", (event) => {
     const point = event.points[0];
-    const selected = nodes.find(n => n.name === point.text);
+    const selected = nodes.find((n) => n.name === point.text);
 
     if (!selected) return;
 
     const connected = new Set([selected.id]);
 
-    const selectedEdges = edges.filter(e =>
-      active.has(e.source.type) &&
-      active.has(e.target.type) &&
-      (e.source.id === selected.id ||
-       e.target.id === selected.id)
+    const selectedEdges = edges.filter(
+      (e) => active.has(e.source.type) && active.has(e.target.type) && (e.source.id === selected.id || e.target.id === selected.id)
     );
 
-    selectedEdges.forEach(e => {
+    selectedEdges.forEach((e) => {
       connected.add(e.source.id);
       connected.add(e.target.id);
     });
 
-    Plotly.restyle(graph, {
-      x: [selectedEdges.flatMap(e => [
-        e.source.x, e.target.x, null
-      ])],
-      y: [selectedEdges.flatMap(e => [
-        e.source.y, e.target.y, null
-      ])]
-    }, [0]);
+    Plotly.restyle(
+      graph,
+      {
+        x: [selectedEdges.flatMap((e) => [e.source.x, e.target.x, null])],
+        y: [selectedEdges.flatMap((e) => [e.source.y, e.target.y, null])],
+      },
+      [0]
+    );
 
     graph.data.forEach((trace, i) => {
       if (i === 0) return;
 
-      const group = nodes.filter(n => n.type === trace.name);
+      const group = nodes.filter((n) => n.type === trace.name);
 
-      Plotly.restyle(graph, {
-        "marker.opacity": [
-          group.map(n => connected.has(n.id) ? 1 : 0.08)
-        ]
-      }, [i]);
+      Plotly.restyle(
+        graph,
+        {
+          "marker.opacity": [group.map((n) => (connected.has(n.id) ? 1 : 0.08))],
+        },
+        [i]
+      );
     });
   });
 
@@ -161,7 +160,7 @@ drawNetwork().then(() => {
     drawNetwork();
   });
 
-  graph.on("plotly_click", event => {
+  graph.on("plotly_click", (event) => {
     const url = event.points[0]?.customdata;
 
     if (url) {
