@@ -112,9 +112,56 @@ types.forEach((type) => {
   filters.appendChild(label);
 });
 
-// Open links when clicking nodes
 drawNetwork().then(() => {
-  document.getElementById("research-network").on("plotly_click", (event) => {
+  const graph = document.getElementById("research-network");
+
+  graph.on("plotly_hover", event => {
+    const point = event.points[0];
+    const selected = nodes.find(n => n.name === point.text);
+
+    if (!selected) return;
+
+    const connected = new Set([selected.id]);
+
+    const selectedEdges = edges.filter(e =>
+      active.has(e.source.type) &&
+      active.has(e.target.type) &&
+      (e.source.id === selected.id ||
+       e.target.id === selected.id)
+    );
+
+    selectedEdges.forEach(e => {
+      connected.add(e.source.id);
+      connected.add(e.target.id);
+    });
+
+    Plotly.restyle(graph, {
+      x: [selectedEdges.flatMap(e => [
+        e.source.x, e.target.x, null
+      ])],
+      y: [selectedEdges.flatMap(e => [
+        e.source.y, e.target.y, null
+      ])]
+    }, [0]);
+
+    graph.data.forEach((trace, i) => {
+      if (i === 0) return;
+
+      const group = nodes.filter(n => n.type === trace.name);
+
+      Plotly.restyle(graph, {
+        "marker.opacity": [
+          group.map(n => connected.has(n.id) ? 1 : 0.08)
+        ]
+      }, [i]);
+    });
+  });
+
+  graph.on("plotly_unhover", () => {
+    drawNetwork();
+  });
+
+  graph.on("plotly_click", event => {
     const url = event.points[0]?.customdata;
 
     if (url) {
