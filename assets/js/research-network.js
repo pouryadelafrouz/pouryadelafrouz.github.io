@@ -237,7 +237,7 @@ types.forEach((type) => {
   select.multiple = true;
   select.style.width = "100%";
 
-  const group = nodes.filter(n => n.type === type);
+  const group = nodes.filter((n) => n.type === type);
 
   group.forEach((node) => {
     const option = document.createElement("option");
