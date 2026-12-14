@@ -1,7 +1,7 @@
 ---
 layout: page
 permalink: /academicservice/
-title: academic service
+title: Academic Service
 published: True
 nav: True
 nav_order: 4
