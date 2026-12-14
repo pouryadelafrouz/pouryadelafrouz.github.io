@@ -2,9 +2,9 @@ const nodes = networkData.nodes;
 const edges = networkData.edges;
 
 const colors = {
-  "Project": "#0072B2",
-  "Publication": "#E69F00",
-  "Co-author": "#009E73"
+  Project: "#0072B2",
+  Publication: "#E69F00",
+  "Co-author": "#009E73",
 };
 
 const types = Object.keys(colors);
@@ -15,10 +15,15 @@ const graph = document.getElementById("research-network");
 const fadedOpacity = 0.08;
 
 // Calculate network layout
-const simulation = d3.forceSimulation(nodes)
-  .force("link", d3.forceLink(edges)
-    .id(d => d.id)
-    .distance(100))
+const simulation = d3
+  .forceSimulation(nodes)
+  .force(
+    "link",
+    d3
+      .forceLink(edges)
+      .id((d) => d.id)
+      .distance(100)
+  )
   .force("charge", d3.forceManyBody().strength(-250))
   .force("center", d3.forceCenter(0, 0))
   .force("collision", d3.forceCollide(25))
@@ -28,30 +33,23 @@ simulation.tick(300);
 
 // Get visible edges
 function getVisibleEdges() {
-  return edges.filter(e =>
-    active.has(e.source.type) &&
-    active.has(e.target.type)
-  );
+  return edges.filter((e) => active.has(e.source.type) && active.has(e.target.type));
 }
 
 // Create edge trace
 function createEdgeTrace(group, opacity) {
   return {
-    x: group.flatMap(e => [
-      e.source.x, e.target.x, null
-    ]),
-    y: group.flatMap(e => [
-      e.source.y, e.target.y, null
-    ]),
+    x: group.flatMap((e) => [e.source.x, e.target.x, null]),
+    y: group.flatMap((e) => [e.source.y, e.target.y, null]),
     type: "scatter",
     mode: "lines",
     line: {
       color: "#999999",
-      width: 1.5
+      width: 1.5,
     },
     opacity: opacity,
     hoverinfo: "skip",
-    showlegend: false
+    showlegend: false,
   };
 }
 
@@ -60,35 +58,25 @@ function getNeighborhood(ids) {
   const visibleEdges = getVisibleEdges();
   const connected = new Set(ids);
 
-  const highlightedEdges = visibleEdges.filter(e =>
-    ids.has(e.source.id) ||
-    ids.has(e.target.id)
-  );
+  const highlightedEdges = visibleEdges.filter((e) => ids.has(e.source.id) || ids.has(e.target.id));
 
-  highlightedEdges.forEach(e => {
+  highlightedEdges.forEach((e) => {
     connected.add(e.source.id);
     connected.add(e.target.id);
   });
 
-  const unrelatedEdges = visibleEdges.filter(e =>
-    !ids.has(e.source.id) &&
-    !ids.has(e.target.id)
-  );
+  const unrelatedEdges = visibleEdges.filter((e) => !ids.has(e.source.id) && !ids.has(e.target.id));
 
   return {
     connected,
     highlightedEdges,
-    unrelatedEdges
+    unrelatedEdges,
   };
 }
 
 // Get selections from enabled categories
 function getActiveSelections() {
-  return new Set(
-    nodes.filter(n =>
-      selected.has(n.id) && active.has(n.type)
-    ).map(n => n.id)
-  );
+  return new Set(nodes.filter((n) => selected.has(n.id) && active.has(n.type)).map((n) => n.id));
 }
 
 // Draw network
@@ -99,60 +87,40 @@ function drawNetwork() {
   const neighborhood = getNeighborhood(ids);
 
   const edgeTraces = [
-    createEdgeTrace(
-      filtering
-        ? neighborhood.highlightedEdges
-        : getVisibleEdges(),
-      filtering ? 1 : 0.6
-    ),
-    createEdgeTrace(
-      filtering ? neighborhood.unrelatedEdges : [],
-      fadedOpacity
-    )
+    createEdgeTrace(filtering ? neighborhood.highlightedEdges : getVisibleEdges(), filtering ? 1 : 0.6),
+    createEdgeTrace(filtering ? neighborhood.unrelatedEdges : [], fadedOpacity),
   ];
 
   const nodeTraces = types
-    .filter(type => active.has(type))
-    .map(type => {
-      const group = nodes.filter(n => n.type === type);
+    .filter((type) => active.has(type))
+    .map((type) => {
+      const group = nodes.filter((n) => n.type === type);
 
       return {
-        x: group.map(n => n.x),
-        y: group.map(n => n.y),
-        text: group.map(n => n.name),
+        x: group.map((n) => n.x),
+        y: group.map((n) => n.y),
+        text: group.map((n) => n.name),
 
-        customdata: group.map(n => [
-          n.id,
-          n.url || "",
-          n.description || ""
-        ]),
+        customdata: group.map((n) => [n.id, n.url || "", n.description || ""]),
 
         type: "scatter",
         mode: "markers",
         name: type,
 
-        hovertemplate: group.map(n =>
-          "<b>%{text}</b><br>" +
-          type +
-          (n.description
-            ? "<br>%{customdata[2]}"
-            : "") +
-          (n.url
-            ? "<br><i>Click to open link</i>"
-            : "") +
-          "<extra></extra>"
+        hovertemplate: group.map(
+          (n) =>
+            "<b>%{text}</b><br>" +
+            type +
+            (n.description ? "<br>%{customdata[2]}" : "") +
+            (n.url ? "<br><i>Click to open link</i>" : "") +
+            "<extra></extra>"
         ),
 
         marker: {
           size: type === "Project" ? 22 : 14,
           color: colors[type],
-          opacity: group.map(n =>
-            !filtering ||
-            neighborhood.connected.has(n.id)
-              ? 1
-              : fadedOpacity
-          )
-        }
+          opacity: group.map((n) => (!filtering || neighborhood.connected.has(n.id) ? 1 : fadedOpacity)),
+        },
       };
     });
 
@@ -164,12 +132,12 @@ function drawNetwork() {
       plot_bgcolor: "rgba(0,0,0,0)",
 
       xaxis: {
-        visible: false
+        visible: false,
       },
 
       yaxis: {
         visible: false,
-        scaleanchor: "x"
+        scaleanchor: "x",
       },
 
       hovermode: "closest",
@@ -181,13 +149,13 @@ function drawNetwork() {
         l: 10,
         r: 10,
         t: 10,
-        b: 10
-      }
+        b: 10,
+      },
     },
     {
       responsive: true,
       scrollZoom: true,
-      displaylogo: false
+      displaylogo: false,
     }
   );
 }
@@ -197,59 +165,39 @@ function highlightNodes(ids) {
   const filtering = ids.size > 0;
   const neighborhood = getNeighborhood(ids);
 
-  const highlighted = filtering
-    ? neighborhood.highlightedEdges
-    : getVisibleEdges();
+  const highlighted = filtering ? neighborhood.highlightedEdges : getVisibleEdges();
 
-  const unrelated = filtering
-    ? neighborhood.unrelatedEdges
-    : [];
+  const unrelated = filtering ? neighborhood.unrelatedEdges : [];
 
-  Plotly.restyle(graph, {
-    x: [
-      highlighted.flatMap(e => [
-        e.source.x, e.target.x, null
-      ]),
-      unrelated.flatMap(e => [
-        e.source.x, e.target.x, null
-      ])
-    ],
+  Plotly.restyle(
+    graph,
+    {
+      x: [highlighted.flatMap((e) => [e.source.x, e.target.x, null]), unrelated.flatMap((e) => [e.source.x, e.target.x, null])],
 
-    y: [
-      highlighted.flatMap(e => [
-        e.source.y, e.target.y, null
-      ]),
-      unrelated.flatMap(e => [
-        e.source.y, e.target.y, null
-      ])
-    ],
+      y: [highlighted.flatMap((e) => [e.source.y, e.target.y, null]), unrelated.flatMap((e) => [e.source.y, e.target.y, null])],
 
-    opacity: [
-      filtering ? 1 : 0.6,
-      fadedOpacity
-    ]
-  }, [0, 1]);
+      opacity: [filtering ? 1 : 0.6, fadedOpacity],
+    },
+    [0, 1]
+  );
 
   graph.data.forEach((trace, i) => {
     if (i < 2) return;
 
-    Plotly.restyle(graph, {
-      "marker.opacity": [
-        trace.customdata.map(d =>
-          !filtering ||
-          neighborhood.connected.has(d[0])
-            ? 1
-            : fadedOpacity
-        )
-      ]
-    }, [i]);
+    Plotly.restyle(
+      graph,
+      {
+        "marker.opacity": [trace.customdata.map((d) => (!filtering || neighborhood.connected.has(d[0]) ? 1 : fadedOpacity))],
+      },
+      [i]
+    );
   });
 }
 
 // Create category checkboxes
 const filters = document.getElementById("network-filters");
 
-types.forEach(type => {
+types.forEach((type) => {
   const label = document.createElement("label");
 
   label.style.marginRight = "20px";
@@ -278,7 +226,7 @@ types.forEach(type => {
 // Create searchable multi-select dropdowns
 const selectors = document.getElementById("network-selectors");
 
-types.forEach(type => {
+types.forEach((type) => {
   const container = document.createElement("div");
 
   const label = document.createElement("label");
@@ -289,11 +237,9 @@ types.forEach(type => {
   select.multiple = true;
   select.style.width = "100%";
 
-  const group = nodes
-    .filter(n => n.type === type)
-    .sort((a, b) => a.name.localeCompare(b.name));
+  const group = nodes.filter((n) => n.type === type).sort((a, b) => a.name.localeCompare(b.name));
 
-  group.forEach(node => {
+  group.forEach((node) => {
     const option = document.createElement("option");
 
     option.value = node.id;
@@ -309,16 +255,16 @@ types.forEach(type => {
     placeholder: "Select " + type.toLowerCase() + "s",
     allowClear: true,
     closeOnSelect: false,
-    width: "100%"
+    width: "100%",
   });
 
   $(select).on("change", function () {
     // Remove previous selections for this category
-    group.forEach(n => selected.delete(n.id));
+    group.forEach((n) => selected.delete(n.id));
 
     // Add current selections
-    ($(this).val() || []).forEach(id => {
-      const node = group.find(n => String(n.id) === id);
+    ($(this).val() || []).forEach((id) => {
+      const node = group.find((n) => String(n.id) === id);
       if (node) selected.add(node.id);
     });
 
@@ -336,9 +282,7 @@ reset.style.marginTop = "15px";
 reset.addEventListener("click", () => {
   selected.clear();
 
-  $("#network-selectors select")
-    .val(null)
-    .trigger("change");
+  $("#network-selectors select").val(null).trigger("change");
 
   highlightNodes(new Set());
 });
@@ -347,9 +291,8 @@ selectors.after(reset);
 
 // Initialize network interactions
 drawNetwork().then(() => {
-
   // Temporarily highlight hovered node
-  graph.on("plotly_hover", event => {
+  graph.on("plotly_hover", (event) => {
     const point = event.points[0];
     const id = point.customdata?.[0];
 
@@ -364,7 +307,7 @@ drawNetwork().then(() => {
   });
 
   // Open links with a single click
-  graph.on("plotly_click", event => {
+  graph.on("plotly_click", (event) => {
     const url = event.points[0]?.customdata?.[1];
 
     if (url) {
