@@ -45,21 +45,6 @@ jobs:
             echo "Missing RenderCV config file!"
             exit 1
           fi
-          pip show rendercv
-          python - "$cv_file" <<'PY'
-          import sys
-          from ruamel.yaml import YAML
-          from rendercv.schema.models.cv.cv import Cv
-          from pydantic import ValidationError
-      
-          data = YAML(typ="safe").load(open(sys.argv[1]))
-      
-          try:
-              Cv.model_validate(data["cv"])
-          except ValidationError as e:
-              print(e.json(indent=2))
-              sys.exit(1)
-          PY
           rendercv render $cv_file --settings $settings
           rm assets/rendercv/rendercv_output/*.typ
       - name: Upload rendercv_output as an artifact
