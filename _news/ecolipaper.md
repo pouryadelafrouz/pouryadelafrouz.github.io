@@ -5,7 +5,7 @@ inline: true
 related_posts: false
 ---
 
-Our paper on *E. coli* genome organization has been accepted for publication in **Nucleic Acids Research**!
+Our paper on [*E. coli* genome organization](https://doi.org/10.1093/nar/gkag979) has been accepted for publication in **Nucleic Acids Research**!
 
 {% comment %}
 
