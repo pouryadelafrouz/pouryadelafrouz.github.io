@@ -56,21 +56,42 @@ function createEdgeTrace(group, opacity) {
 // Identify selected nodes and their neighbors
 function getNeighborhood(ids) {
   const visibleEdges = getVisibleEdges();
-  const connected = new Set(ids);
 
-  const highlightedEdges = visibleEdges.filter((e) => ids.has(e.source.id) || ids.has(e.target.id));
+  // Find the neighborhood of each selected node
+  const neighborhoods = [...ids].map(id => {
+    const neighbors = new Set([id]);
 
-  highlightedEdges.forEach((e) => {
-    connected.add(e.source.id);
-    connected.add(e.target.id);
+    visibleEdges.forEach(e => {
+      if (e.source.id === id) neighbors.add(e.target.id);
+      if (e.target.id === id) neighbors.add(e.source.id);
+    });
+
+    return neighbors;
   });
 
-  const unrelatedEdges = visibleEdges.filter((e) => !ids.has(e.source.id) && !ids.has(e.target.id));
+  // Find the intersection of all neighborhoods
+  const common = new Set(
+    [...(neighborhoods[0] || [])].filter(id =>
+      neighborhoods.every(group => group.has(id))
+    )
+  );
+
+  // Keep selected nodes visible
+  const connected = new Set([...ids, ...common]);
+
+  const highlightedEdges = visibleEdges.filter(e =>
+    connected.has(e.source.id) &&
+    connected.has(e.target.id)
+  );
+
+  const unrelatedEdges = visibleEdges.filter(e =>
+    !highlightedEdges.includes(e)
+  );
 
   return {
     connected,
     highlightedEdges,
-    unrelatedEdges,
+    unrelatedEdges
   };
 }
 
