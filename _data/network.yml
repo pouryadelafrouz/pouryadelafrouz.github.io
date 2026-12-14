@@ -1,0 +1,24 @@
+nodes:
+  - id: project1
+    type: Project
+    name: E. coli Genome Organization
+    url: /projects/
+
+  - id: paper1
+    type: Publication
+    name: Decoding E. coli genome organization
+    url: https://doi.org/10.1093/nar/gkag979
+
+  - id: author1
+    type: Co-author
+    name: Jie Liang
+
+edges:
+  - source: project1
+    target: paper1
+
+  - source: paper1
+    target: author1
+
+  - source: author1
+    target: project1
