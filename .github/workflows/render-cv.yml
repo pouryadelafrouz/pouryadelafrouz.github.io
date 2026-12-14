@@ -45,6 +45,7 @@ jobs:
             echo "Missing RenderCV config file!"
             exit 1
           fi
+          python -c "import yaml, glob; from rendercv.data.models import RenderCVDataModel; RenderCVDataModel.model_validate(yaml.safe_load(open(glob.glob('_data/cv.y*ml')[0])))"
           rendercv render $cv_file --settings $settings
           rm assets/rendercv/rendercv_output/*.typ
       - name: Upload rendercv_output as an artifact
