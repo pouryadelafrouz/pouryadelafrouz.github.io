@@ -1,11 +1,11 @@
 ---
 layout: post
-title: A long announcement with details
-date: 2015-11-07 16:11:00-0400
-inline: false
+date: 2026-10-22 09:00:00-0400
+inline: true
 related_posts: false
 ---
 
+Our paper on *E. coli* genome organization has been accepted for publication in **Nucleic Acids Research**!
 
 {% comment %}
 
