@@ -5,6 +5,10 @@ scholar_userid: W_2gHrIAAAAJ
 linkedin_username: pdelaf
 orcid_id: 0009-0000-8665-1020
 email: pourya.delafrouz@fccc.edu # your email address
+custom_social:
+  logo: /assets/img/wos.svg
+  title: Web of Science
+  url: https://www.webofscience.com/wos/author/record/RMC-5903-2026
 # cv_pdf: /assets/pdf/example_pdf.pdf # path to your CV PDF file
 # inspirehep_id: 1010907 # Inspire HEP author ID
 # rss_icon: true # comment this line to hide the RSS icon
