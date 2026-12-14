@@ -58,10 +58,10 @@ function getNeighborhood(ids) {
   const visibleEdges = getVisibleEdges();
 
   // Find the neighborhood of each selected node
-  const neighborhoods = [...ids].map(id => {
+  const neighborhoods = [...ids].map((id) => {
     const neighbors = new Set([id]);
 
-    visibleEdges.forEach(e => {
+    visibleEdges.forEach((e) => {
       if (e.source.id === id) neighbors.add(e.target.id);
       if (e.target.id === id) neighbors.add(e.source.id);
     });
@@ -70,28 +70,19 @@ function getNeighborhood(ids) {
   });
 
   // Find the intersection of all neighborhoods
-  const common = new Set(
-    [...(neighborhoods[0] || [])].filter(id =>
-      neighborhoods.every(group => group.has(id))
-    )
-  );
+  const common = new Set([...(neighborhoods[0] || [])].filter((id) => neighborhoods.every((group) => group.has(id))));
 
   // Keep selected nodes visible
   const connected = new Set([...ids, ...common]);
 
-  const highlightedEdges = visibleEdges.filter(e =>
-    connected.has(e.source.id) &&
-    connected.has(e.target.id)
-  );
+  const highlightedEdges = visibleEdges.filter((e) => connected.has(e.source.id) && connected.has(e.target.id));
 
-  const unrelatedEdges = visibleEdges.filter(e =>
-    !highlightedEdges.includes(e)
-  );
+  const unrelatedEdges = visibleEdges.filter((e) => !highlightedEdges.includes(e));
 
   return {
     connected,
     highlightedEdges,
-    unrelatedEdges
+    unrelatedEdges,
   };
 }
 
