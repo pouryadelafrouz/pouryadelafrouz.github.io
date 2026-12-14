@@ -16,6 +16,8 @@ More recently, my research has expanded toward mitochondrial genomics and epigen
 
 I also investigate telomere biology, using long-read sequencing and computational approaches to characterize telomere length, chromosome-arm-specific variation, and associated epigenetic features.
 
+Explore my [Research & Collaboration Network]({{ '/network/' | relative_url }}) to discover connections between my projects, publications, and co-authors.
+
 {% comment %}
 
 <!-- pages/projects.md -->
