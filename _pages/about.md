@@ -41,3 +41,9 @@ h2 a[href$="/publications/"] {
   text-transform: capitalize;
 }
 </style>
+
+<style>
+h2 a[href$="/news/"] {
+  text-transform: capitalize;
+}
+</style>
