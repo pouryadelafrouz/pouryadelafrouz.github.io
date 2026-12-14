@@ -56,7 +56,11 @@ function drawNetwork() {
         type: "scatter",
         mode: "markers",
         name: type,
-        hovertemplate: "%{text}<extra></extra>",
+        hovertemplate: group.map(n =>
+          n.url
+            ? "%{text}<br><i>Double-click to open link</i><extra></extra>"
+            : "%{text}<extra></extra>"
+        ),
         marker: {
           size: type === "Project" ? 22 : 14,
           color: colors[type],
