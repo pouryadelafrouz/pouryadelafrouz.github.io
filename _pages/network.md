@@ -23,7 +23,7 @@ nav: false
 {% for category in categories %}
   <h2>{{ category }}s</h2>
 
-  {% assign items = site.data.network.nodes | where: "type", category | sort: "name" %}
+{% assign items = site.data.network.nodes | where: "type", category | sort: "name" %}
 
   <ul>
     {% for item in items %}
