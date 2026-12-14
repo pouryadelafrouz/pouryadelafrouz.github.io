@@ -6,16 +6,6 @@ description: Explore my research and scientific collaborations.
 nav: false
 ---
 
----
-
-layout: page
-permalink: /network/
-title: Network
-description: Explore my research and scientific collaborations.
-nav: true
-nav_order: 6
----
-
 <div id="network-filters"></div>
 <div id="network-selectors"></div>
 <div id="research-network" style="width:100%; height:600px;"></div>
