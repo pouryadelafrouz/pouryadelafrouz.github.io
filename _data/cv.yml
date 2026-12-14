@@ -59,6 +59,7 @@ cv:
           - Designed interactive tools for reporting resource usage.
           - Collected data from Kubernetes clusters, cloud billing, and GPU allocation/utilization to optimize resource
             management.
+    Teaching Experience:
       - company: University of Illinois Chicago
         position: Teaching Assistant — Topological Data Analysis and Advanced Geometry
         start_date: "2020"
@@ -78,17 +79,17 @@ cv:
         end_date: "2013"
         location: Shiraz, Iran
       - company: Shiraz University
+        position: Teaching Assistant — Statics
+        start_date: "2013"
+        end_date: "2013"
+        location: Shiraz, Iran
+      - company: Shiraz University
         position: Teaching Assistant — Thermodynamics
         start_date: "2012"
         end_date: "2013"
         location: Shiraz, Iran
         highlights:
           - Fall 2012 and Spring 2013.
-      - company: Shiraz University
-        position: Teaching Assistant — Statics
-        start_date: "2013"
-        end_date: "2013"
-        location: Shiraz, Iran
       - company: Private Instruction
         position: Physics Olympiad Instructor
         start_date: "2009"
