@@ -51,4 +51,41 @@ nav: false
   .select2-search__field {
     color: var(--global-text-color);
   }
+
+  /* Dropdown options */
+  .select2-container--default .select2-results__option {
+    background-color: var(--global-bg-color);
+    color: var(--global-text-color);
+  }
+  
+  /* Selected options */
+  .select2-container--default .select2-results__option--selected {
+    background-color: var(--global-code-bg-color);
+    color: var(--global-text-color);
+  }
+  
+  /* Hovered options */
+  .select2-container--default
+  .select2-results__option--highlighted.select2-results__option--selectable {
+    background-color: var(--global-theme-color);
+    color: var(--global-bg-color);
+  }
+  
+  /* Selected tags */
+  .select2-container--default .select2-selection__choice {
+    background-color: var(--global-code-bg-color);
+    color: var(--global-text-color);
+  }
+  
+  /* Remove and clear buttons */
+  .select2-container--default .select2-selection__choice__remove,
+  .select2-container--default .select2-selection__clear {
+    color: var(--global-text-color);
+  }
+  
+  /* Placeholder and search text */
+  .select2-container--default .select2-search__field,
+  .select2-search__field::placeholder {
+    color: var(--global-text-color);
+  }
 </style>
