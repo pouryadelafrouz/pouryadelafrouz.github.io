@@ -19,23 +19,23 @@ nav_order: 3
 
 <style>
 @media (min-width: 768px) {
-  .publications .badges {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    position: absolute;
-    left: 100%;
-    top: 0;
-    gap: 5px;
-  }
-
   .publications .row > div[id] {
     position: relative;
+    padding-right: 110px;
   }
 
-  .publications .badges .__dimensions_badge_embed__ {
-    transform: scale(2.5);
-    transform-origin: top left;
+  .publications .badges {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 100px;
+    overflow: visible;
+    text-align: center;
+  }
+
+  .publications .badges svg {
+    max-width: 100%;
+    height: auto;
   }
 }
 </style>
