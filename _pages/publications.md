@@ -17,27 +17,4 @@ nav_order: 3
 
 {% bibliography %}
 
-<style>
-@media (min-width: 768px) {
-  .publications .row > div[id] {
-    position: relative;
-    padding-right: 110px;
-  }
-
-  .publications .badges {
-    position: absolute;
-    right: 0;
-    top: 0;
-    width: 100px;
-    overflow: visible;
-    text-align: center;
-  }
-
-  .publications .badges svg {
-    max-width: 100%;
-    height: auto;
-  }
-}
-</style>
-
 </div>
