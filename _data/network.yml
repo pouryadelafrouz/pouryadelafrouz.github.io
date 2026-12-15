@@ -209,32 +209,8 @@ edges:
   - source: author_jie_xiao
     target: project1
 
-  - source: author_tanya_nesterova
-    target: project1
-
-  - source: author_frances_harris
-    target: project1
-
-  - source: author_hammad_farooq
-    target: project1
-
-  - source: author_lin_du
-    target: project1
-
-  - source: author_jian_liu
-    target: project1
-
-  - source: author_ao_ma
-    target: project1
-
   # LAD project collaborators
   - source: author_jie_liang
-    target: project2
-
-  - source: author_hammad_farooq
-    target: project2
-
-  - source: author_lin_du
     target: project2
 
   - source: author_ao_ma
