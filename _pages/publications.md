@@ -17,4 +17,22 @@ nav_order: 3
 
 {% bibliography %}
 
+<style>
+@media (min-width: 768px) {
+  .publications .badges {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    position: absolute;
+    left: 100%;
+    top: 0;
+    gap: 5px;
+  }
+
+  .publications .row > div[id] {
+    position: relative;
+  }
+}
+</style>
+
 </div>
