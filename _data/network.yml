@@ -1,4 +1,5 @@
 nodes:
+  # Projects
   - id: project1
     type: Project
     name: E. coli Genome Organization
@@ -9,34 +10,232 @@ nodes:
     name: LAD
     url: /projects/
 
-  - id: paper1
+  # Publications
+  - id: paper_2026_ecoli
     type: Publication
-    name: Decoding E. coli genome organization
+    name: Disentangling polymer confinement from specific-folding interactions reveals the drivers of Escherichia coli chromosome organization
     url: https://doi.org/10.1093/nar/gkag979
 
-  - id: author1
+  - id: paper_2026_lad
+    type: Publication
+    name: Effects of chromatin-lamina attachment on extra-long-range chromatin interactions
+    url: https://doi.org/10.1016/j.bpj.2026.05.011
+
+  - id: paper_2026_chrompolymerdb
+    type: Publication
+    name: "ChromPolymerDB: a high-resolution database of single-cell 3D chromatin structures for functional genomics"
+    url: https://doi.org/10.1093/nar/gkaf1233
+
+  - id: paper_2025_eqtl
+    type: Publication
+    name: Structural basis of differential gene expression at eQTLs loci from high-resolution ensemble models of 3D single-cell chromatin conformations
+    url: https://doi.org/10.1093/bioinformatics/btaf050
+
+  - id: paper_2022_nuclear_architecture
+    type: Publication
+    name: Modeling and simulation of cell nuclear architecture reorganization process
+    url: https://doi.org/10.1016/j.jcp.2021.110808
+
+  # Co-authors
+  - id: author_jie_liang
     type: Co-author
     name: Jie Liang
 
-  - id: author2
+  - id: author_jie_xiao
     type: Co-author
     name: Jie Xiao
 
+  - id: author_tanya_nesterova
+    type: Co-author
+    name: Tanya Nesterova
+
+  - id: author_frances_harris
+    type: Co-author
+    name: Frances E. Harris
+
+  - id: author_hammad_farooq
+    type: Co-author
+    name: Hammad Farooq
+
+  - id: author_lin_du
+    type: Co-author
+    name: Lin Du
+
+  - id: author_jian_liu
+    type: Co-author
+    name: Jian Liu
+
+  - id: author_ao_ma
+    type: Co-author
+    name: Ao Ma
+
+  - id: author_min_chen
+    type: Co-author
+    name: Min Chen
+
+  - id: author_siyuan_zhao
+    type: Co-author
+    name: Siyuan Zhao
+
+  - id: author_bowei_ye
+    type: Co-author
+    name: Bowei Ye
+
+  - id: author_debaleena_chattopadhyay
+    type: Co-author
+    name: Debaleena Chattopadhyay
+
+  - id: author_elisabeta_marai
+    type: Co-author
+    name: G. Elisabeta Marai
+
+  - id: author_zhifeng_shao
+    type: Co-author
+    name: Zhifeng Shao
+
+  - id: author_qing_cheng
+    type: Co-author
+    name: Qing Cheng
+
+  - id: author_chun_liu
+    type: Co-author
+    name: Chun Liu
+
+  - id: author_jie_shen
+    type: Co-author
+    name: Jie Shen
+
 edges:
+  # Project-Publication connections
   - source: project1
-    target: paper1
+    target: paper_2026_ecoli
 
-  - source: paper1
-    target: author1
+  - source: project2
+    target: paper_2026_lad
 
-  - source: author1
+  # E. coli publication
+  - source: paper_2026_ecoli
+    target: author_jie_liang
+
+  - source: paper_2026_ecoli
+    target: author_jie_xiao
+
+  - source: paper_2026_ecoli
+    target: author_tanya_nesterova
+
+  - source: paper_2026_ecoli
+    target: author_frances_harris
+
+  - source: paper_2026_ecoli
+    target: author_hammad_farooq
+
+  - source: paper_2026_ecoli
+    target: author_lin_du
+
+  - source: paper_2026_ecoli
+    target: author_jian_liu
+
+  - source: paper_2026_ecoli
+    target: author_ao_ma
+
+  # LAD publication
+  - source: paper_2026_lad
+    target: author_jie_liang
+
+  - source: paper_2026_lad
+    target: author_hammad_farooq
+
+  - source: paper_2026_lad
+    target: author_lin_du
+
+  - source: paper_2026_lad
+    target: author_ao_ma
+
+  # ChromPolymerDB publication
+  - source: paper_2026_chrompolymerdb
+    target: author_jie_liang
+
+  - source: paper_2026_chrompolymerdb
+    target: author_hammad_farooq
+
+  - source: paper_2026_chrompolymerdb
+    target: author_lin_du
+
+  - source: paper_2026_chrompolymerdb
+    target: author_min_chen
+
+  - source: paper_2026_chrompolymerdb
+    target: author_siyuan_zhao
+
+  - source: paper_2026_chrompolymerdb
+    target: author_bowei_ye
+
+  - source: paper_2026_chrompolymerdb
+    target: author_debaleena_chattopadhyay
+
+  - source: paper_2026_chrompolymerdb
+    target: author_elisabeta_marai
+
+  - source: paper_2026_chrompolymerdb
+    target: author_zhifeng_shao
+
+  # eQTL publication
+  - source: paper_2025_eqtl
+    target: author_jie_liang
+
+  - source: paper_2025_eqtl
+    target: author_hammad_farooq
+
+  - source: paper_2025_eqtl
+    target: author_lin_du
+
+  # Nuclear architecture publication
+  - source: paper_2022_nuclear_architecture
+    target: author_jie_liang
+
+  - source: paper_2022_nuclear_architecture
+    target: author_qing_cheng
+
+  - source: paper_2022_nuclear_architecture
+    target: author_chun_liu
+
+  - source: paper_2022_nuclear_architecture
+    target: author_jie_shen
+
+  # E. coli project collaborators
+  - source: author_jie_liang
     target: project1
 
-  - source: author2
+  - source: author_jie_xiao
     target: project1
 
-  - source: author2
-    target: paper1
+  - source: author_tanya_nesterova
+    target: project1
 
-  - source: author1
+  - source: author_frances_harris
+    target: project1
+
+  - source: author_hammad_farooq
+    target: project1
+
+  - source: author_lin_du
+    target: project1
+
+  - source: author_jian_liu
+    target: project1
+
+  - source: author_ao_ma
+    target: project1
+
+  # LAD project collaborators
+  - source: author_jie_liang
+    target: project2
+
+  - source: author_hammad_farooq
+    target: project2
+
+  - source: author_lin_du
+    target: project2
+
+  - source: author_ao_ma
     target: project2
