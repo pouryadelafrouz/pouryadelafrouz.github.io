@@ -113,10 +113,13 @@ layout: default
         {% endif %}
 
         <!-- Summary -->
-        {% if cv.summary %}
+        {% if cv.sections.Summary %}
+          <a class="anchor" id="summary"></a>
           <div class="card mt-3 p-3">
             <h3 class="card-title font-weight-medium">Professional Summary</h3>
-            <p>{{ cv.summary | markdownify | remove: '<p>' | remove: '</p>' }}</p>
+            {% for entry in cv.sections.Summary %}
+              {{ entry | markdownify }}
+            {% endfor %}
           </div>
         {% endif %}
 
@@ -143,7 +146,7 @@ layout: default
           {% assign section_entries = section_pair[1] %}
 
           {% comment %} Skip Experience and Volunteer as we've already processed them combined {% endcomment %}
-          {% if section_title == 'Experience' or section_title == 'Volunteer' %}
+          {% if section_title == 'Summary' or section_title == 'Experience' or section_title == 'Volunteer' %}
             {% continue %}
           {% endif %}
 
@@ -151,11 +154,7 @@ layout: default
           <div class="card mt-3 p-3">
             <h3 class="card-title font-weight-medium">{{ section_title }}</h3>
             <div>
-              {% if section_title == 'Summary' %}
-                {% for entry in section_entries %}
-                  {{ entry | markdownify }}
-                {% endfor %}
-              {% elsif section_title == 'Education' %}
+              {% if section_title == 'Education' %}
                 {% assign entries = section_entries | al_cv_sort_by_date %}
                 {% include cv/education.liquid %}
               {% elsif section_title == 'Teaching Experience' %}
