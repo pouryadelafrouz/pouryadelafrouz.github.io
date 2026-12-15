@@ -32,6 +32,11 @@ nav_order: 3
   .publications .row > div[id] {
     position: relative;
   }
+
+  .publications .badges .__dimensions_badge_embed__ {
+    transform: scale(2.5);
+    transform-origin: top left;
+  }
 }
 </style>
 
