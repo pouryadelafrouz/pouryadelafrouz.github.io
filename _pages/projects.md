@@ -17,7 +17,7 @@ horizontal: false
      data-href="{{ '/assets/pdb/test5ecDNA.pdb' | relative_url }}"
      data-type="pdb"
      data-backgroundalpha="0"
-     data-style='stick:colorscheme={"prop":"b","map":{"1":"#0072B2","2":"#E69F00","3":"#009E73","4":"#D55E00","5":"#CC79A7"}}'>
+     data-style="stick:colorscheme={prop:occupancy,map:{1:blue,2:orange,3:green,4:red,5:purple}}">
 </div>
 
 A major focus of my research is three-dimensional (3D) genome organization. I develop and apply computational approaches to reconstruct genome structures and identify the physical and molecular mechanisms governing chromosome folding. My work has explored bacterial chromosome organization in Escherichia coli, chromatin–nuclear lamina interactions, and the relationship between 3D genome architecture and gene regulation.
