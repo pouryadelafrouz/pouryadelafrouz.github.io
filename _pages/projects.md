@@ -59,11 +59,11 @@ fetch("{{ '/assets/pdb/test5ecDNA.pdb' | relative_url }}")
                 colorscheme: {
                     prop: "b",
                     map: {
-                        1: "blue",
-                        2: "orange",
-                        3: "green",
-                        4: "red",
-                        5: "purple"
+                        0: "blue",
+                        1: "orange",
+                        2: "green",
+                        3: "red",
+                        4: "purple"
                     }
                 }
             }
