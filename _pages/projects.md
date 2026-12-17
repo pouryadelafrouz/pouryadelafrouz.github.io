@@ -41,6 +41,7 @@ horizontal: false
                 viewer.render();">
         One chromosome
     </button>
+
 </div>
 
 <script>
