@@ -31,7 +31,7 @@ horizontal: false
                 }
             }
         }); viewer.render();">
-    Whole genome
+Whole genome
 </button>
 
 <div style="text-align: right;">
