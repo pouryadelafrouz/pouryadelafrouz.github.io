@@ -20,7 +20,6 @@ horizontal: false
      data-style="stick:color=spectrum">
 </div>
 
-
 A major focus of my research is three-dimensional (3D) genome organization. I develop and apply computational approaches to reconstruct genome structures and identify the physical and molecular mechanisms governing chromosome folding. My work has explored bacterial chromosome organization in Escherichia coli, chromatin–nuclear lamina interactions, and the relationship between 3D genome architecture and gene regulation.
 
 More recently, my research has expanded toward mitochondrial genomics and epigenetics, investigating mitochondrial DNA (mtDNA) organization, genomic instability, and epigenetic modifications. By combining computational modeling with Oxford Nanopore sequencing, I study mitochondrial DNA methylation patterns and their potential associations with aging and cancer.
