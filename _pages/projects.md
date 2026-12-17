@@ -16,6 +16,16 @@ horizontal: false
      style="width: 100%; height: 450px; position: relative;">
 </div>
 
+<div style="text-align: right;">
+    <button class="btn btn-outline-primary"
+            onclick="viewer.setStyle({}, {});
+                     viewer.setStyle({predicate: atom => atom.b === 2},
+                                     {stick: {color: 'orange'}});
+                     viewer.render();">
+        B = 2
+    </button>
+</div>
+
 <script>
 const viewer = $3Dmol.createViewer("viewer", {
     backgroundAlpha: 0
