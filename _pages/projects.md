@@ -23,7 +23,7 @@ horizontal: false
                 const colors = ['blue', 'orange', 'green', 'red', 'purple'];
                 colors.forEach((color, i) => {
                     viewer.setStyle(
-                        {predicate: atom => atom.b === i + 1},
+                        {predicate: atom => atom.b === i},
                         {stick: {color: color}}
                     );
                 });
@@ -36,12 +36,11 @@ horizontal: false
                 viewer.setStyle({}, {});
                 viewer.setStyle(
                     {predicate: atom => atom.b === 2},
-                    {stick: {color: 'orange'}}
+                    {stick: {color: 'green'}}
                 );
                 viewer.render();">
         One chromosome
     </button>
-
 </div>
 
 <script>
