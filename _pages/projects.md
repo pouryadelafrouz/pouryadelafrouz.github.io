@@ -12,34 +12,38 @@ horizontal: false
 
 <script src="https://3Dmol.org/build/3Dmol-min.js"></script>
 
-<div class="viewer_3Dmoljs"
-     style="width: 100%; height: 450px; position: relative;"
-     data-href="{{ '/assets/pdb/test5ecDNA.pdb' | relative_url }}"
-     data-type="pdb"
-     data-backgroundalpha="0"
+<div id="viewer"
+     style="width: 100%; height: 450px; position: relative;">
 </div>
 
 <script>
-$3Dmol.autoload(function() {
-    const viewer = Object.values($3Dmol.viewers)[0];
+const viewer = $3Dmol.createViewer("viewer", {
+    backgroundAlpha: 0
+});
 
-    viewer.setStyle({}, {
-        stick: {
-            colorscheme: {
-                prop: "b",
-                map: {
-                    1: "blue",
-                    2: "orange",
-                    3: "green",
-                    4: "red",
-                    5: "purple"
+fetch("{{ '/assets/pdb/test5ecDNA.pdb' | relative_url }}")
+    .then(response => response.text())
+    .then(data => {
+        viewer.addModel(data, "pdb");
+
+        viewer.setStyle({}, {
+            stick: {
+                colorscheme: {
+                    prop: "b",
+                    map: {
+                        1: "blue",
+                        2: "orange",
+                        3: "green",
+                        4: "red",
+                        5: "purple"
+                    }
                 }
             }
-        }
-    });
+        });
 
-    viewer.render();
-});
+        viewer.zoomTo();
+        viewer.render();
+    });
 </script>
 
 A major focus of my research is three-dimensional (3D) genome organization. I develop and apply computational approaches to reconstruct genome structures and identify the physical and molecular mechanisms governing chromosome folding. My work has explored bacterial chromosome organization in Escherichia coli, chromatin–nuclear lamina interactions, and the relationship between 3D genome architecture and gene regulation.
