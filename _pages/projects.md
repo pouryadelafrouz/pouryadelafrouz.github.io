@@ -16,7 +16,6 @@ horizontal: false
      style="width: 100%; height: 450px; position: relative;">
 </div>
 
-
 <div style="text-align: right;">
     <button class="btn btn-outline-primary"
             onclick="
@@ -42,8 +41,8 @@ horizontal: false
                 viewer.render();">
         One chromosome
     </button>
-</div>
 
+</div>
 
 <script>
 const viewer = $3Dmol.createViewer("viewer", {
